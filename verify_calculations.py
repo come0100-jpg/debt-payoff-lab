@@ -330,10 +330,11 @@ def add_sim(name, debts, extra, strategy, lump=0.0, target="high", keys=None):
 
 
 def add_extra(name, debts, extra, strategy, increments, lump, target, keys):
-    r = py_compute_extra(debts, extra, strategy, increments, lump, target)
+    incs = increments if increments is not None else [0, 50000, 100000, 200000, 300000, 500000]
+    r = py_compute_extra(debts, extra, strategy, incs, lump, target)
     LIVE_CASES.append({
         "kind": "extra", "name": name, "debts": debts, "extra": extra, "strategy": strategy,
-        "increments": increments, "lump": lump, "target": target, "expected": expected_paths(r, keys),
+        "increments": incs, "lump": lump, "target": target, "expected": expected_paths(r, keys),
     })
     return r
 
