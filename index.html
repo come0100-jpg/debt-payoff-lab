@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    window.__dplErrors = [];
+    window.addEventListener('error', function (e) { window.__dplErrors.push(String(e.message || e.error || e)); });
+    window.addEventListener('unhandledrejection', function (e) { window.__dplErrors.push('rejection: ' + String(e.reason)); });
+  </script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DNGVSZ3SN9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DNGVSZ3SN9');
+  </script>
+  <meta name="google-site-verification" content="7sjiQkniqBEq8O-aoL6-lUir7AMXsJ01keIUMbL_LYg">
+  <title>Debt Payoff Snowball vs. Avalanche Lab — Credit Card &amp; Loan Payoff Calculator</title>
+  <meta name="description" content="Free debt payoff calculator comparing the snowball (smallest balance first), avalanche (highest APR first) and minimum-only strategies across credit cards, loans and student loans. See payoff dates, total interest, interest saved and months cut, the balance curve chart, extra monthly payment and lump-sum sensitivity, a month-by-month schedule with CSV export, saved scenarios, a share link and a one-page PDF report. Everything runs in your browser.">
+  <meta name="robots" content="index,follow">
+  <meta name="keywords" content="debt payoff calculator, snowball vs avalanche, debt snowball calculator, debt avalanche calculator, credit card payoff calculator, multiple debt payoff, extra payment calculator, lump sum payoff calculator, debt payoff date, total interest calculator, student loan payoff, monthly payoff schedule, 부채 상환 계산기, 눈덩이 vs 눈사태, 눈덩이 계산기, 눈사태 계산기, 신용카드 상환 계산기, 다중 대출 상환, 추가 상환 계산기, 일시 상환 계산기, 대출 이자 절감, 완납 예정일, 상환 스케줄">
+  <link rel="canonical" href="https://come0100-jpg.github.io/debt-payoff-lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Debt Payoff Snowball vs. Avalanche Lab">
+  <meta property="og:title" content="Debt Payoff Snowball vs. Avalanche Lab — Credit Card &amp; Loan Payoff Calculator">
+  <meta property="og:description" content="Compare snowball, avalanche and minimum-only strategies across all your debts: payoff dates, total interest, interest saved, balance curve, extra payment and lump-sum sensitivity, monthly schedule, CSV and one-page PDF report.">
+  <meta property="og:url" content="https://come0100-jpg.github.io/debt-payoff-lab/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#4338ca">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234338ca'/%3E%3Crect x='12' y='19' width='40' height='27' rx='5' fill='%23ffffff'/%3E%3Crect x='12' y='25' width='40' height='5.5' fill='%231e1b4b'/%3E%3Crect x='17' y='37' width='13' height='4' rx='2' fill='%23c7d2fe'/%3E%3Cpath d='M45 30l6 8h-4v9h-4v-9h-4z' fill='%23fbbf24'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Debt Payoff Lab">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css?v=20270101a">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Debt Payoff Snowball vs. Avalanche Lab — Credit Card & Loan Payoff Calculator",
+    "url": "https://come0100-jpg.github.io/debt-payoff-lab/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": ["en", "ko"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "featureList": [
+      "Multiple debts (name, balance, APR, minimum monthly payment) with sample data for Korea (KRW) and the US (USD)",
+      "Snowball (smallest balance first) vs. avalanche (highest APR first) vs. minimum-only comparison: debt-free date, total interest, total paid, interest saved and months cut, plus the payoff order per debt",
+      "Remaining balance SVG chart over time for the three strategies",
+      "Monthly extra payment sensitivity (+50,000 / 100,000 / 200,000 / 300,000 / 500,000 KRW or +$50 / $100 / $200 / $300 / $500) and one-time lump-sum payoff simulation with before/after chart",
+      "Month-by-month schedule (payment, principal, interest, remaining balance, debt paid off) for the chosen strategy with CSV export",
+      "Scenario save and compare (localStorage), share link, summary copy, one-page print / PDF report",
+      "English and Korean (?lang=ko), KRW / USD display, dark mode, 390px mobile layout, installable offline web app (PWA)"
+    ],
+    "description": "Free multi-debt payoff calculator comparing snowball, avalanche and minimum-only strategies with payoff dates, total interest, balance chart, extra payment and lump-sum sensitivity, monthly schedule, CSV and a one-page PDF report."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">💳</span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand">Debt Payoff Lab</span>
+          <span class="brand-tag" data-i18n="brandTag">Snowball vs. Avalanche · Extra · Schedule</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="cur-toggle" id="cur-toggle" type="button" aria-label="Switch currency" title="Switch currency"><span id="cur-label">₩ KRW</span></button>
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="한국어로 전환"><span id="lang-label">한국어</span></button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme"><span class="icon-moon" aria-hidden="true">🌙</span><span class="icon-sun" aria-hidden="true">☀️</span><span id="theme-label">Dark</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="hero-kicker" data-i18n="heroKicker">Snowball · Avalanche · Minimum only · Extra payments · Lump sum</p>
+        <h1 class="hero-title" data-i18n="heroTitle">Snowball or avalanche? See when every debt hits zero and how much interest you save.</h1>
+        <p class="hero-sub" data-i18n="heroSub">Enter your credit cards, loans and student loans — balance, APR and minimum payment. Compare snowball (smallest balance first), avalanche (highest APR first) and minimum-only side by side: payoff date, total interest, interest saved and months cut. Then test extra monthly payments and a lump sum, read the month-by-month schedule, export CSV and print a one-page report.</p>
+        <ul class="hero-chips">
+          <li data-i18n="heroChip1">Snowball vs. Avalanche vs. Minimum only</li>
+          <li data-i18n="heroChip2">Extra payment &amp; lump-sum sensitivity</li>
+          <li data-i18n="heroChip3">Monthly schedule · CSV · one-page PDF report</li>
+        </ul>
+        <p class="hero-notice"><span class="notice-mark">!</span><span data-i18n="heroNotice">Results are educational estimates based on the balances, rates and payments you enter. They are not a loan quote, payoff statement or financial advice.</span></p>
+      </div>
+    </section>
+
+    <nav class="tab-nav-wrap" aria-label="Sections">
+      <div class="container">
+        <div class="tab-nav" role="tablist">
+          <button class="tab-btn active" id="tab-btn-compare" data-tab="compare" type="button" role="tab" aria-selected="true" aria-controls="panel-compare">
+            <span class="tab-no">01</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tab1Name">Snowball vs. Avalanche</span><span class="tab-sub" data-i18n="tab1Sub">Compare 3 strategies</span></span>
+          </button>
+          <button class="tab-btn" id="tab-btn-extra" data-tab="extra" type="button" role="tab" aria-selected="false" aria-controls="panel-extra">
+            <span class="tab-no">02</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tab2Name">Extra &amp; Lump Sum</span><span class="tab-sub" data-i18n="tab2Sub">Sensitivity &amp; lump sum</span></span>
+          </button>
+          <button class="tab-btn" id="tab-btn-schedule" data-tab="schedule" type="button" role="tab" aria-selected="false" aria-controls="panel-schedule">
+            <span class="tab-no">03</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tab3Name">Monthly Schedule</span><span class="tab-sub" data-i18n="tab3Sub">Table &amp; CSV</span></span>
+          </button>
+          <button class="tab-btn" id="tab-btn-report" data-tab="report" type="button" role="tab" aria-selected="false" aria-controls="panel-report">
+            <span class="tab-no">04</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tab4Name">Report &amp; Save</span><span class="tab-sub" data-i18n="tab4Sub">Scenarios · share · PDF</span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===================== TAB 1: Compare ===================== -->
+    <section class="tab-panel active" id="panel-compare" data-panel="compare" role="tabpanel" aria-labelledby="tab-btn-compare">
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="cmpTitle">Debts, extra payment and the three strategies</h2>
+          <p class="panel-lead" data-i18n="cmpLead">List every debt with its balance, APR and minimum monthly payment, then enter how much extra you can pay each month. The calculator runs three payoff plans month by month: snowball puts the extra on the smallest balance, avalanche puts it on the highest APR, and minimum-only pays just the minimums. When a debt is paid off, its minimum payment rolls into the next target, so your monthly total never drops until everything is cleared.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="cmpInputTitle">Your debts</span></h3>
+            <p class="param-line"><span data-i18n="cmpCurLabel">Currency (header button)</span> <strong id="cmp-cur-tag">₩ KRW</strong> <span data-i18n="cmpCurNote">— display unit only; no exchange-rate conversion.</span></p>
+            <p class="field-hint" data-i18n="cmpDebtHint" style="margin-bottom:12px">Enter one row per credit card, loan or student loan. Minimum payment = the amount the lender requires every month (for a Korean credit card, usually about 10% of the statement; for a US card, often 1–3% of the balance plus interest).</p>
+
+            <div class="debt-list" id="debt-list"></div>
+            <div class="debt-empty" id="debt-empty" data-i18n="debtEmpty" hidden>No debts yet. Add a loan or credit card, or load the sample.</div>
+            <div class="debt-actions">
+              <button class="btn btn-sm btn-primary" type="button" id="debt-add" data-i18n="debtAdd">＋ Add a debt</button>
+              <button class="btn btn-sm" type="button" id="debt-sample" data-i18n="debtSample">Load sample debts</button>
+              <button class="btn btn-sm btn-danger" type="button" id="debt-clear" data-i18n="debtClear">Clear all</button>
+            </div>
+
+            <div class="subhead" data-i18n="cmpExtraHead">Extra monthly payment</div>
+            <label class="field">
+              <span class="field-label" data-i18n="cmpExtraLabel">Extra monthly payment</span>
+              <span class="field-suffix"><span class="suffix" id="cmp-extra-sym">₩</span><input type="number" id="cmp-extra" inputmode="numeric" min="0" max="10000000000" step="10000" value="200000"></span>
+              <span class="field-hint" data-i18n="cmpExtraHint">Anything you can add on top of the minimums every month. It goes to the target debt of each strategy — the smallest balance (snowball) or the highest APR (avalanche) — and to the next debt once that one is gone.</span>
+            </label>
+            <p class="mini-summary" id="cmp-mini"></p>
+          </div>
+
+          <div class="card result-card">
+            <div class="result-head">
+              <span class="result-badge" data-i18n="resultBadge">RESULT</span>
+              <h3 class="result-title" data-i18n="cmpResultTitle">Best strategy on this debt list</h3>
+            </div>
+            <div class="result-total">
+              <span class="result-total-label" id="cmp-best-label">—</span>
+              <span class="result-total-value" id="cmp-best-value">—</span>
+              <span class="result-status" id="cmp-best-status">—</span>
+            </div>
+
+            <div class="warn-box" id="cmp-warn" hidden></div>
+            <div class="info-box" id="cmp-info" hidden></div>
+
+            <div class="compare-grid compare-grid-3">
+              <div class="compare-cell" id="cmp-cell-snowball">
+                <p class="compare-head"><span data-i18n="optSnowball">Snowball</span><span class="win-badge" id="cmp-win-snowball" hidden data-i18n="winBadge">Lowest interest</span></p>
+                <span class="compare-sub" style="margin:0 0 6px" data-i18n="optSnowballSub">Smallest balance first</span>
+                <div class="metric-row"><span class="metric-label" data-i18n="cellMonths">Payoff time</span><span class="metric-value" id="cmp-sb-months">—</span></div>
+                <div class="metric-row"><span class="metric-label" data-i18n="cellInterest">Total interest</span><span class="metric-value" id="cmp-sb-interest">—</span></div>
+                <div class="metric-row"><span class="metric-label" data-i18n="cellPaid">Total paid</span><span class="metric-value" id="cmp-sb-paid">—</span></div>
+                <span class="compare-sub" id="cmp-sb-date">—</span>
+                <span class="compare-sub" id="cmp-sb-first">—</span>
+              </div>
+              <div class="compare-cell" id="cmp-cell-avalanche">
+                <p class="compare-head"><span data-i18n="optAvalanche">Avalanche</span><span class="win-badge" id="cmp-win-avalanche" hidden data-i18n="winBadge">Lowest interest</span></p>
+                <span class="compare-sub" style="margin:0 0 6px" data-i18n="optAvalancheSub">Highest APR first</span>
+                <div class="metric-row"><span class="metric-label" data-i18n="cellMonths">Payoff time</span><span class="metric-value" id="cmp-av-months">—</span></div>
+                <div class="metric-row"><span class="metric-label" data-i18n="cellInterest">Total interest</span><span class="metric-value" id="cmp-av-interest">—</span></div>
+                <div class="metric-row"><span class="metric-label" data-i18n="cellPaid">Total paid</span><span class="metric-value" id="cmp-av-paid">—</span></div>
+                <span class="compare-sub" id="cmp-av-date">—</span>
+                <span class="compare-sub" id="cmp-av-first">—</span>
+              </div>
+              <div class="compare-cell" id="cmp-cell-minimum">
+                <p class="compare-head"><span data-i18n="optMinimum">Minimum only</span></p>
+                <span class="compare-sub" style="margin:0 0 6px" data-i18n="optMinimumSub">No extra payment</span>
+                <div class="metric-row"><span class="metric-label" data-i18n="cellMonths">Payoff time</span><span class="metric-value" id="cmp-mn-months">—</span></div>
+                <div class="metric-row"><span class="metric-label" data-i18n="cellInterest">Total interest</span><span class="metric-value" id="cmp-mn-interest">—</span></div>
+                <div class="metric-row"><span class="metric-label" data-i18n="cellPaid">Total paid</span><span class="metric-value" id="cmp-mn-paid">—</span></div>
+                <span class="compare-sub" id="cmp-mn-date">—</span>
+                <span class="compare-sub" id="cmp-mn-first">—</span>
+              </div>
+            </div>
+
+            <div class="highlight-box">
+              <div class="highlight-row"><span class="highlight-label" data-i18n="hlAvalancheVsMin">Avalanche vs. minimum only — interest saved</span><span class="highlight-value" id="cmp-hl-av-int">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="hlAvalancheMonths">Avalanche vs. minimum only — time saved</span><span class="highlight-value" id="cmp-hl-av-months">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="hlSnowballVsMin">Snowball vs. minimum only — interest saved</span><span class="highlight-value" id="cmp-hl-sb-int">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="hlSnowballMonths">Snowball vs. minimum only — time saved</span><span class="highlight-value" id="cmp-hl-sb-months">—</span></div>
+              <div class="highlight-row highlight-row-big"><span class="highlight-label" data-i18n="hlSnowballExtraCost">Snowball costs extra interest vs. avalanche</span><span class="highlight-value" id="cmp-hl-sb-extra">—</span></div>
+              <p class="highlight-sub" id="cmp-hl-sub">—</p>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn" type="button" id="cmp-copy" data-i18n="copyResultBtn">Copy result</button>
+            </div>
+            <p class="result-note" data-i18n="cmpResNote">How it is calculated: every month each debt is charged interest = balance × APR ÷ 12, then its minimum payment is applied. With snowball or avalanche, the extra payment (plus the minimums freed by debts already paid off) is then sent to the next target — smallest balance first for snowball, highest APR first for avalanche. Minimum-only never sends the extra and does not roll over freed minimums. Any payment is capped at the remaining balance, so the last payment on a debt is smaller. The schedule stops when every balance reaches 0. Rates and minimum payments are treated as fixed.</p>
+          </div>
+        </div>
+
+        <div class="stack" style="margin-top:18px">
+          <div class="card chart-card">
+            <h3 class="chart-title" data-i18n="chartTitle">Remaining balance over time</h3>
+            <p class="chart-sub" data-i18n="chartSub">Total balance at the end of each month — snowball vs. avalanche vs. minimum-only (months on the horizontal axis)</p>
+            <div class="chart-wrap" id="cmp-chart"></div>
+            <ul class="chart-legend">
+              <li><span class="legend-swatch l3"></span><span data-i18n="legendMinimum">Minimum only</span></li>
+              <li><span class="legend-swatch l2"></span><span data-i18n="legendSnowball">Snowball</span></li>
+              <li><span class="legend-swatch l1"></span><span data-i18n="legendAvalanche">Avalanche</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 class="chart-title" data-i18n="orderTitle">Payoff order by debt</h3>
+            <p class="chart-sub" data-i18n="orderSub">When each debt reaches 0 under snowball and avalanche, with your current extra payment — and how much interest each debt costs under each strategy.</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="thDebt">Debt</th>
+                    <th data-i18n="thBalance">Balance</th>
+                    <th data-i18n="thApr">APR</th>
+                    <th data-i18n="thMin">Min / mo</th>
+                    <th data-i18n="thSnowballPayoff">Snowball payoff</th>
+                    <th data-i18n="thAvalanchePayoff">Avalanche payoff</th>
+                    <th data-i18n="thSnowballInterest">Snowball interest</th>
+                    <th data-i18n="thAvalancheInterest">Avalanche interest</th>
+                  </tr>
+                </thead>
+                <tbody id="cmp-order-body"></tbody>
+              </table>
+            </div>
+            <p class="table-scroll-hint" data-i18n="orderPaidNote">A debt that disappears in month 0 was cleared by a payment larger than its balance (for example when a single debt is small compared to the extra payment).</p>
+          </div>
+
+          <div class="card">
+            <p class="tool-link-box"><span data-i18n="toolPayLoanBox">Also comparing repayment methods (equal principal &amp; interest, equal principal, bullet) or savings rates?</span> <a href="https://come0100-jpg.github.io/pay-loan-lab/" target="_blank" rel="noopener" data-tool="pay-loan">Pay &amp; Loan Lab ↗</a></p>
+            <p class="tool-link-box"><span data-i18n="toolCompoundBox">Want to see what the interest you save could grow to if you invested it instead?</span> <a href="https://come0100-jpg.github.io/compound-fire-lab/" target="_blank" rel="noopener" data-tool="compound-fire">Compound Interest, Dividend &amp; FIRE Lab ↗</a></p>
+            <p class="tool-link-box"><span data-i18n="toolSubsBox">Looking for money for the extra payment? Audit subscriptions and fixed costs first.</span> <a href="https://come0100-jpg.github.io/subscription-audit-lab/" target="_blank" rel="noopener" data-tool="subscription-audit">Subscription &amp; Recurring Cost Audit Lab ↗</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: Extra & lump sum ===================== -->
+    <section class="tab-panel" id="panel-extra" data-panel="extra" role="tabpanel" aria-labelledby="tab-btn-extra" hidden>
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="exTitle">What does each extra payment do? Extra monthly payment &amp; lump-sum effects</h2>
+          <p class="panel-lead" data-i18n="exLead">See how paying a little more every month moves the payoff date and cuts interest, and what a one-time lump sum now does to the same debts. Both use the debts and extra payment from the first tab.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="stack">
+            <div class="card">
+              <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="exSensTitle">Monthly extra-payment sensitivity</span></h3>
+              <label class="field">
+                <span class="field-label" data-i18n="exStrategyLabel">Strategy used for this tab</span>
+                <select id="ex-strategy">
+                  <option value="avalanche" data-i18n="optAvalanche">Avalanche</option>
+                  <option value="snowball" data-i18n="optSnowball">Snowball</option>
+                </select>
+                <span class="field-hint" data-i18n="exStrategyHint">Both the sensitivity table and the lump-sum simulation allocate money with this strategy.</span>
+              </label>
+              <p class="field-hint" data-i18n="exSensNote" style="margin-bottom:0">Each row adds that amount every month on top of the minimums. Savings and time cut are compared with paying only the minimums (no extra, no rollover).</p>
+              <div class="table-wrap">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th data-i18n="thExtra">Extra / month</th>
+                      <th data-i18n="thPayoffTime">Payoff time</th>
+                      <th data-i18n="thPayoffDate">Debt-free by</th>
+                      <th data-i18n="thInterest">Total interest</th>
+                      <th data-i18n="thIntSaved">Interest saved</th>
+                      <th data-i18n="thMonthsSaved">Time saved</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ex-sens-body"></tbody>
+                </table>
+              </div>
+              <p class="table-scroll-hint" id="ex-sens-base">—</p>
+            </div>
+            <div class="card">
+              <h3 class="card-title"><span class="step-dot">2</span><span data-i18n="exLumpTitle">One-time lump-sum payoff</span></h3>
+              <div class="field-row">
+                <label class="field">
+                  <span class="field-label" data-i18n="exLumpAmountLabel">Lump sum available now</span>
+                  <span class="field-suffix"><span class="suffix" id="ls-amount-sym">₩</span><input type="number" id="ls-amount" inputmode="numeric" min="0" max="100000000000" step="100000" value="3000000"></span>
+                  <span class="field-hint" data-i18n="exLumpAmountHint">Applied once before the first month, on top of your regular monthly plan.</span>
+                </label>
+                <label class="field">
+                  <span class="field-label" data-i18n="exLumpTargetLabel">Apply it to</span>
+                  <select id="ls-target">
+                    <option value="high" data-i18n="exLumpTargetHigh">Highest APR first</option>
+                    <option value="low" data-i18n="exLumpTargetLow">Smallest balance first</option>
+                  </select>
+                  <span class="field-hint" data-i18n="exLumpTargetHint">Pick “Highest APR first” to cut the most interest, or a specific debt to wipe it out.</span>
+                </label>
+              </div>
+              <p class="field-hint" data-i18n="exLumpNote">A lump sum lowers the balance immediately. Your monthly budget (minimums + extra) stays the same, so the extra money keeps working on the remaining debts and the payoff finishes even earlier.</p>
+            </div>
+          </div>
+
+          <div class="card result-card">
+            <div class="result-head">
+              <span class="result-badge" data-i18n="resultBadge">RESULT</span>
+              <h3 class="result-title" data-i18n="exLumpResultTitle">Lump-sum effect</h3>
+            </div>
+            <div class="result-total">
+              <span class="result-total-label" data-i18n="exLumpTopLabel">Interest saved with the lump sum</span>
+              <span class="result-total-value" id="ls-top">—</span>
+              <span class="result-status" id="ls-top-sub">—</span>
+            </div>
+            <div class="info-box" id="ls-zero-note" hidden data-i18n="exLumpZeroNote">Enter a lump-sum amount to see its effect. If it covers the whole balance, everything is paid off at once.</div>
+            <div class="table-wrap" style="margin-top:0">
+              <table class="data-table compact">
+                <thead>
+                  <tr><th></th><th data-i18n="exWithout">Without lump sum</th><th data-i18n="exWith">With lump sum</th></tr>
+                </thead>
+                <tbody id="ls-table-body"></tbody>
+              </table>
+            </div>
+            <p class="result-note" data-i18n="lsResNote">“Without lump sum” is the selected strategy with your current monthly extra payment. “With lump sum” applies the lump sum in month 0 to the target order — highest APR first (or lowest balance first) and cascading to the next debt if it clears one — then runs the same monthly plan. Interest is charged monthly at APR ÷ 12.</p>
+          </div>
+        </div>
+
+        <div class="card chart-card" style="margin-top:18px">
+          <h3 class="chart-title" data-i18n="exChartTitle">Balance: without vs. with the lump sum</h3>
+          <p class="chart-sub" id="ex-chart-sub">—</p>
+          <div class="chart-wrap" id="ex-chart"></div>
+          <ul class="chart-legend">
+            <li><span class="legend-swatch l2"></span><span data-i18n="exWithout">Without lump sum</span></li>
+            <li><span class="legend-swatch l1"></span><span data-i18n="exWith">With lump sum</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: Schedule ===================== -->
+    <section class="tab-panel" id="panel-schedule" data-panel="schedule" role="tabpanel" aria-labelledby="tab-btn-schedule" hidden>
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="schTitle">Monthly payoff schedule &amp; CSV</h2>
+          <p class="panel-lead" data-i18n="schLead">Month by month: how much you pay, how much goes to principal and interest, the balance left, and which debt is paid off that month under the selected strategy.</p>
+        </div>
+        <div class="card">
+          <div class="field-row" style="max-width:760px">
+            <label class="field">
+              <span class="field-label" data-i18n="schStrategyLabel">Strategy</span>
+              <select id="sch-strategy">
+                <option value="avalanche" data-i18n="optAvalanche">Avalanche</option>
+                <option value="snowball" data-i18n="optSnowball">Snowball</option>
+                <option value="minimum" data-i18n="optMinimum">Minimum only</option>
+              </select>
+            </label>
+            <div class="field">
+              <span class="field-label" data-i18n="schExportLabel">Export</span>
+              <div class="inline-actions">
+                <button class="btn" type="button" id="sch-csv" data-i18n="schCsvBtn">⬇ Download CSV</button>
+                <button class="btn" type="button" id="sch-copy" data-i18n="schCopyBtn">Copy CSV</button>
+              </div>
+            </div>
+          </div>
+          <p class="mini-summary" id="sch-summary">—</p>
+          <p class="field-hint" data-i18n="schNote">The schedule uses the debts and the extra monthly payment from the first tab (a lump sum from the second tab is not included). “Paid off” shows the debt that reached 0 in that month.</p>
+          <div class="warn-box" id="sch-never" hidden data-i18n="schNever">At this payment the balance never reaches 0 (payment is less than or equal to the monthly interest). The table shows the first 1,200 months.</div>
+          <div class="table-wrap schedule-wrap" id="sch-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thSchMonth">No.</th>
+                  <th data-i18n="thSchDate">Month</th>
+                  <th data-i18n="thSchPayment">Payment</th>
+                  <th data-i18n="thSchPrincipal">Principal</th>
+                  <th data-i18n="thSchInterest">Interest</th>
+                  <th data-i18n="thSchBalance">Remaining</th>
+                  <th class="text-left" data-i18n="thSchPaidOff">Paid off</th>
+                </tr>
+              </thead>
+              <tbody id="sch-body"></tbody>
+            </table>
+          </div>
+          <div class="debt-empty" id="sch-empty" data-i18n="schEmpty" hidden style="margin-top:12px">No schedule to show — add a debt in the first tab.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 4: Report ===================== -->
+    <section class="tab-panel" id="panel-report" data-panel="report" role="tabpanel" aria-labelledby="tab-btn-report" hidden>
+      <div class="container">
+        <div class="print-head print-only">
+          <h1 data-i18n="rpPrintHead">Debt Payoff Report</h1>
+          <p><span data-i18n="rpPrintSub">Snowball vs. Avalanche Lab · educational estimate</span> · <span id="rp-date-print"></span></p>
+        </div>
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="rpTitle">Scenario report, save &amp; share</h2>
+          <p class="panel-lead" data-i18n="rpLead">Review the whole plan on one page, save the current debts and extra payment as a scenario, compare up to 8 scenarios, copy a share link, export CSV or print a one-page PDF report.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="stack">
+            <div class="card">
+              <div class="result-head">
+                <span class="result-badge" data-i18n="resultBadge">RESULT</span>
+                <h3 class="result-title" data-i18n="rpBlockSummary">Summary</h3>
+              </div>
+              <dl class="report-kv" id="rp-list"></dl>
+              <div class="result-actions no-print">
+                <button class="btn btn-primary" id="rp-print" type="button" data-i18n="rpPrintBtn">🖨 Print / PDF</button>
+                <button class="btn" id="rp-summary" type="button" data-i18n="rpSummaryBtn">Copy summary</button>
+              </div>
+            </div>
+            <div class="card">
+              <h3 class="card-title" data-i18n="rpBlockCompare">Strategy comparison</h3>
+              <div class="table-wrap" style="margin-top:0">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th data-i18n="thStrategy">Strategy</th>
+                      <th data-i18n="thPayoffTime">Payoff time</th>
+                      <th data-i18n="thPayoffDate">Debt-free by</th>
+                      <th data-i18n="thInterest">Total interest</th>
+                      <th data-i18n="thTotalPaid">Total paid</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rp-strategy-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <h3 class="card-title" data-i18n="rpBlockDebts">Debts</h3>
+              <div class="table-wrap" style="margin-top:0">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th data-i18n="thDebt">Debt</th>
+                      <th data-i18n="thBalance">Balance</th>
+                      <th data-i18n="thApr">APR</th>
+                      <th data-i18n="thMin">Min / mo</th>
+                      <th data-i18n="thSnowballPayoff">Snowball payoff</th>
+                      <th data-i18n="thAvalanchePayoff">Avalanche payoff</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rp-debts-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card no-print">
+              <h3 class="card-title"><span class="step-dot">3</span><span data-i18n="rpBlockActions">Save, share &amp; print</span></h3>
+              <div class="inline-actions">
+                <input type="text" id="rp-name" maxlength="40" placeholder="e.g. Avalanche + 200,000" data-i18n-ph="rpNamePh">
+                <button class="btn btn-primary" id="rp-save" type="button" data-i18n="rpSaveBtn">Save scenario</button>
+              </div>
+              <div class="result-actions">
+                <button class="btn" id="rp-share" type="button" data-i18n="rpShareBtn">Copy share link</button>
+                <button class="btn" id="rp-csv" type="button" data-i18n="schCsvBtn">⬇ Download CSV</button>
+              </div>
+              <p class="field-hint" data-i18n="rpShareHint">The share link carries your debts and extra payment inside the address itself — nothing is uploaded. Saved scenarios stay in this browser only.</p>
+            </div>
+            <div class="card no-print">
+              <h3 class="card-title" data-i18n="rpSavedTitle">Saved scenarios</h3>
+              <div class="saved-list" id="rp-saved-list"></div>
+              <div class="saved-empty" id="rp-saved-empty" data-i18n="rpSavedEmpty">No saved scenarios yet. Enter a name and press “Save scenario”.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card report-scenarios no-print" style="margin-top:18px">
+          <h3 class="card-title" data-i18n="rpCompareTitle">Saved scenario comparison</h3>
+          <div class="table-wrap" style="margin-top:0">
+            <table class="data-table compact">
+              <thead id="rp-compare-head"></thead>
+              <tbody id="rp-compare-body"></tbody>
+            </table>
+          </div>
+          <div class="saved-empty" id="rp-compare-empty" data-i18n="rpCompareEmpty" style="margin-top:10px">Save at least one scenario to see the comparison table.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no" data-i18n="faqNo">FAQ</p>
+          <h2 class="section-title" data-i18n="faqTitle">How the payoff calculator works</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary data-i18n="q1">What is the difference between snowball and avalanche?</summary>
+            <p data-i18n="a1">Snowball puts every extra dollar on the debt with the smallest balance first, so you get a quick win and one less bill sooner. Avalanche puts the extra on the debt with the highest APR first, which usually costs the least interest overall. Both roll the minimum payment of a paid-off debt into the next target, so your total monthly payment stays the same until everything is cleared. This calculator shows both side by side together with minimum-only, so you can see exactly how much extra interest the snowball's quick win costs.</p>
+          </details>
+          <details>
+            <summary data-i18n="q2">How is each month calculated?</summary>
+            <p data-i18n="a2">Every month each debt is charged interest = balance × APR ÷ 12 (APR is the annual percentage rate, so 19.9% is 0.199 a year). Then that debt's minimum payment is applied; if the balance is smaller than the minimum, the debt is paid off. With snowball or avalanche, the extra monthly payment plus the minimums freed by debts already paid off are then sent to the next target in the strategy order — smallest balance first, or highest APR first, re-ranked each month among the debts still open. Minimum-only pays just the minimums and never sends the extra.</p>
+          </details>
+          <details>
+            <summary data-i18n="q3">Why do I see a payment warning?</summary>
+            <p data-i18n="a3">When a debt's minimum payment is less than or equal to the interest it is charged that month (balance × APR ÷ 12), the balance never shrinks under minimum payments alone — it can even grow. In that case the minimum-only plan never reaches 0, so the comparison shows “Never at this payment”. Adding an extra monthly payment or raising the minimum fixes it; the calculator still simulates snowball and avalanche with the extra payment.</p>
+          </details>
+          <details>
+            <summary data-i18n="q4">Does the payoff order use the original or the current balance?</summary>
+            <p data-i18n="a4">Both targets are re-ranked every month among the debts that are still open: snowball compares the current balance (smallest first) and avalanche compares the APR (highest first). Because balances only fall, the order usually stays the same as the starting order. APRs are treated as fixed — this tool does not model variable rates, new purchases, fees or late charges.</p>
+          </details>
+          <details>
+            <summary data-i18n="q5">Is my data sent anywhere?</summary>
+            <p data-i18n="a5">No. Everything is calculated inside your browser and your balances, rates and payments are never uploaded. For convenience the debts, extra payment, saved scenarios, currency, language and theme stay in this device's browser storage (localStorage) and you can clear them by clearing site data. Only anonymous page-view and interaction statistics are collected by Google Analytics (G-DNGVSZ3SN9).</p>
+          </details>
+          <details>
+            <summary data-i18n="q6">Are the results a payoff quote?</summary>
+            <p data-i18n="a6">No. They are educational estimates based on the balances, APRs, minimum payments and extra amount you enter, assuming fixed rates and no new charges. Real balances change with new purchases, fees, promotional rates and lender rounding, and some loans have prepayment fees — check your lender's statement or app for the exact payoff figure.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <p class="footer-brand" data-i18n="brand">Debt Payoff Lab</p>
+        <p class="footer-text"><span data-i18n="footerText1">Debt Payoff Snowball vs. Avalanche Lab — a free debt-payoff calculator by Everyday Smart Living</span></p>
+        <p class="footer-text footer-text-blog">
+          <a href="https://blog.naver.com/come0100" target="_blank" rel="noopener">네이버 블로그</a> ·
+          <a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a> ·
+          <a href="https://www.youtube.com/@EverydaySmartLivingKorea" target="_blank" rel="noopener">YouTube · Everyday Smart Living</a>
+        </p>
+        <p class="footer-text">
+          <a href="./privacy.html" data-i18n="legalPrivacy">Privacy Policy</a> ·
+          <a href="./terms.html" data-i18n="legalTerms">Terms of Use</a> ·
+          <a href="./contact.html" data-i18n="legalContact">Contact</a>
+        </p>
+      </div>
+      <div class="footer-links footer-downloads">
+        <p class="footer-links-title" data-i18n="footerShop">Digital downloads &amp; templates</p>
+        <p class="footer-note-inline" data-i18n="footerShopNote">Printable planners, budget trackers, 4K wallpapers and video loops made by the same studio.</p>
+        <ul>
+          <li><a href="https://comealive8.gumroad.com/l/2027-minimalist-planner" target="_blank" rel="noopener" data-gumroad="2027-minimalist-planner">2027 Minimalist Planner &amp; Calendar</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/2027-budget-expense-tracker-kit" target="_blank" rel="noopener" data-gumroad="2027-budget-expense-tracker-kit">2027 Minimalist Budget &amp; Expense Tracker Kit</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/4k-aesthetic-wallpaper-pack" target="_blank" rel="noopener" data-gumroad="4k-aesthetic-wallpaper-pack">4K Aesthetic Wallpaper Pack (10)</a> <span class="price-tag">$4.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/aesthetic-video-loops-pack" target="_blank" rel="noopener" data-gumroad="aesthetic-vertical-video-loops-pack">Vertical Video Loops Pack (9:16)</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/race-pace-band-training-log" target="_blank" rel="noopener" data-gumroad="race-pace-band-training-log">Race Pace Band &amp; Training Log (PDF)</a> <span class="price-tag">$5.99</span></li>
+          <li><a class="store-link" href="https://comealive8.gumroad.com" target="_blank" rel="noopener" data-gumroad="store"><span data-i18n="browseStore">Browse the whole store</span> <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <p class="footer-links-title" data-i18n="footerAlso">Also from Everyday Smart Living</p>
+        <ul>
+          <li><a href="https://www.youtube.com/@EverydaySmartLivingKorea" target="_blank" rel="noopener">YouTube — Everyday Smart Living</a></li>
+          <li><a href="https://come0100-jpg.github.io/everyday-smart-tools/" target="_blank" rel="noopener">Everyday Smart Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/creator-text-tools/" target="_blank" rel="noopener">Creator Text Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/quick-file-converter/" target="_blank" rel="noopener">Quick File Converter</a></li>
+          <li><a href="https://come0100-jpg.github.io/marathon-pace-lab/" target="_blank" rel="noopener">Marathon Pace &amp; Ability Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/qr-share-kit/" target="_blank" rel="noopener">QR &amp; Share Kit</a></li>
+          <li><a href="https://come0100-jpg.github.io/global-size-unit-converter/" target="_blank" rel="noopener">Global Size &amp; Unit Converter</a></li>
+          <li><a href="https://come0100-jpg.github.io/runlog-shoe-mileage/" target="_blank" rel="noopener">RunLog: Shoe Mileage Tracker</a></li>
+          <li><a href="https://come0100-jpg.github.io/global-trip-cost-planner/" target="_blank" rel="noopener">Global Trip Cost &amp; Spot Planner</a></li>
+          <li><a href="https://come0100-jpg.github.io/kr-benefit-calculator/" target="_blank" rel="noopener">KR Benefit &amp; Allowance Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/pay-loan-lab/" target="_blank" rel="noopener">Pay &amp; Loan Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/calorie-fasting-lab/" target="_blank" rel="noopener">Daily Calorie, Fasting &amp; Hydration Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/subscription-audit-lab/" target="_blank" rel="noopener">Subscription &amp; Recurring Cost Audit Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/timezone-business-day-lab/" target="_blank" rel="noopener">Global Timezone &amp; Business Day Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/fuel-ev-commute-lab/" target="_blank" rel="noopener">Fuel, EV &amp; Commute Cost Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/rent-vs-buy-lab/" target="_blank" rel="noopener">Rent vs. Buy &amp; Housing Cost Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/air-fryer-oven-lab/" target="_blank" rel="noopener">Air Fryer, Oven &amp; Microwave Converter Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/compound-fire-lab/" target="_blank" rel="noopener">Compound Interest, Dividend &amp; FIRE Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/auto-loan-lease-lab/" target="_blank" rel="noopener">Auto Loan vs. Lease &amp; TCO Lab</a></li>
+        </ul>
+      </div>
+      <p class="footer-note" data-i18n="footerNote">All calculations run inside your browser and the values you enter are never sent anywhere. Store links go to Gumroad and product links may be AliExpress affiliate links; your inputs are not shared with them. Only anonymous page-view and interaction statistics are collected by Google Analytics (G-DNGVSZ3SN9). Results are educational estimates based on the assumptions you enter — not a quote, not financial, tax or legal advice, and not a guarantee of savings.</p>
+    </div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">© <span id="year">2026</span> Everyday Smart Living</p>
+      <p class="footer-copy" data-i18n="footerTagline">Pay off the debt, keep the interest.</p>
+    </div>
+  </footer>
+
+  <script src="app.js?v=20270101a" defer></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "name": "Debt Payoff Snowball vs. Avalanche Lab — Credit Card & Loan Payoff Calculator",
+  "short_name": "Debt Payoff Lab",
+  "description": "Compare snowball, avalanche and minimum-only debt payoff strategies across credit cards, loans and student loans: payoff date, total interest, extra payment and lump-sum sensitivity, monthly schedule with CSV and a one-page PDF report. Works offline.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "en",
+  "dir": "ltr",
+  "theme_color": "#4338ca",
+  "background_color": "#faf9f5",
+  "categories": [
+    "finance",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

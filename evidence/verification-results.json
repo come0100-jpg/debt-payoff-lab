@@ -1,0 +1,1102 @@
+{
+ "total": 219,
+ "passed": 219,
+ "failed": 0,
+ "results": [
+  {
+   "name": "Closed form months: single 1,000,000 @12% pay 50,000",
+   "pass": true,
+   "detail": "got=23 expected=23"
+  },
+  {
+   "name": "Closed form total interest = totalPaid - B: single 1,000,000 @12% pay 50,000",
+   "pass": true,
+   "detail": "got=121347.9266062793 expected=121347.9266062791"
+  },
+  {
+   "name": "Closed form total interest value: single 1,000,000 @12% pay 50,000",
+   "pass": true,
+   "detail": "got=121347.9266062793 expected=121347.9266062793"
+  },
+  {
+   "name": "Single debt history length = months + 1: single 1,000,000 @12% pay 50,000",
+   "pass": true,
+   "detail": "got=24 expected=24"
+  },
+  {
+   "name": "Single debt reaches zero exactly: single 1,000,000 @12% pay 50,000",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Single debt payoffOrder month = months: single 1,000,000 @12% pay 50,000",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Closed form months: single 5,000,000 @6.9% pay 150,000",
+   "pass": true,
+   "detail": "got=38 expected=38"
+  },
+  {
+   "name": "Closed form total interest = totalPaid - B: single 5,000,000 @6.9% pay 150,000",
+   "pass": true,
+   "detail": "got=566788.5326060071 expected=566788.5326060075"
+  },
+  {
+   "name": "Closed form total interest value: single 5,000,000 @6.9% pay 150,000",
+   "pass": true,
+   "detail": "got=566788.5326060071 expected=566788.532606007"
+  },
+  {
+   "name": "Single debt history length = months + 1: single 5,000,000 @6.9% pay 150,000",
+   "pass": true,
+   "detail": "got=39 expected=39"
+  },
+  {
+   "name": "Single debt reaches zero exactly: single 5,000,000 @6.9% pay 150,000",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Single debt payoffOrder month = months: single 5,000,000 @6.9% pay 150,000",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Closed form months: single 300 @19.9% pay 25",
+   "pass": true,
+   "detail": "got=14 expected=14"
+  },
+  {
+   "name": "Closed form total interest = totalPaid - B: single 300 @19.9% pay 25",
+   "pass": true,
+   "detail": "got=37.33152832312954 expected=37.33152832312959"
+  },
+  {
+   "name": "Closed form total interest value: single 300 @19.9% pay 25",
+   "pass": true,
+   "detail": "got=37.33152832312954 expected=37.33152832312954"
+  },
+  {
+   "name": "Single debt history length = months + 1: single 300 @19.9% pay 25",
+   "pass": true,
+   "detail": "got=15 expected=15"
+  },
+  {
+   "name": "Single debt reaches zero exactly: single 300 @19.9% pay 25",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Single debt payoffOrder month = months: single 300 @19.9% pay 25",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Closed form months: single 10,000 @0% pay 1,000",
+   "pass": true,
+   "detail": "got=10 expected=10"
+  },
+  {
+   "name": "Closed form total interest = totalPaid - B: single 10,000 @0% pay 1,000",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "Closed form total interest value: single 10,000 @0% pay 1,000",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "Single debt history length = months + 1: single 10,000 @0% pay 1,000",
+   "pass": true,
+   "detail": "got=11 expected=11"
+  },
+  {
+   "name": "Single debt reaches zero exactly: single 10,000 @0% pay 1,000",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Single debt payoffOrder month = months: single 10,000 @0% pay 1,000",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Zero debts: months 0",
+   "pass": true,
+   "detail": "got=0 expected=0"
+  },
+  {
+   "name": "Zero debts: totalInterest 0",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "Zero debts: totalPaid 0",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "Zero debts: neverClears false",
+   "pass": true,
+   "detail": "got=False expected=False"
+  },
+  {
+   "name": "Zero debts: rows empty",
+   "pass": true,
+   "detail": "got=0 expected=0"
+  },
+  {
+   "name": "Zero debts: history [0]",
+   "pass": true,
+   "detail": "got=[0.0] expected=[0.0]"
+  },
+  {
+   "name": "Zero debts: firstPayoffMonth None",
+   "pass": true,
+   "detail": "got=None expected=None"
+  },
+  {
+   "name": "Balance 0 entries ignored: months 0",
+   "pass": true,
+   "detail": "got=0 expected=0"
+  },
+  {
+   "name": "Balance 0 entries ignored: initialTotal 0",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "Min capped: 1 month",
+   "pass": true,
+   "detail": "got=1 expected=1"
+  },
+  {
+   "name": "Min capped: interest 1.00",
+   "pass": true,
+   "detail": "got=1.0 expected=1.0"
+  },
+  {
+   "name": "Min capped: totalPaid 101",
+   "pass": true,
+   "detail": "got=101.0 expected=101.0"
+  },
+  {
+   "name": "Min capped: row payment 101",
+   "pass": true,
+   "detail": "got=101.0 expected=101.0"
+  },
+  {
+   "name": "Min capped: row balance 0",
+   "pass": true,
+   "detail": "got=0 expected=0.0"
+  },
+  {
+   "name": "Order: snowball payoff order A, C, B",
+   "pass": true,
+   "detail": "got=['A', 'C', 'B'] expected=['A', 'C', 'B']"
+  },
+  {
+   "name": "Order: avalanche payoff order B, C, A",
+   "pass": true,
+   "detail": "got=['B', 'C', 'A'] expected=['B', 'C', 'A']"
+  },
+  {
+   "name": "Order: snowball first payoff is A",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Order: avalanche first payoff is B",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Order: avalanche interest <= snowball interest",
+   "pass": true,
+   "detail": "av=272.7870 sb=374.9752"
+  },
+  {
+   "name": "Order: avalanche months <= snowball months",
+   "pass": true,
+   "detail": "av=13 sb=14"
+  },
+  {
+   "name": "Order: both beat minimum-only interest",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Order: both beat minimum-only months",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Order: snowball payoff months non-decreasing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Order: snowball perDebt payoff matches payoffOrder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Order: avalanche payoff months non-decreasing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Order: avalanche perDebt payoff matches payoffOrder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Order: minimum payoff months non-decreasing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Order: minimum perDebt payoff matches payoffOrder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default snowball: clears",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default snowball: history length = months + 1",
+   "pass": true,
+   "detail": "got=39 expected=39"
+  },
+  {
+   "name": "KR default snowball: rows length = months",
+   "pass": true,
+   "detail": "got=38 expected=38"
+  },
+  {
+   "name": "KR default snowball: history starts at initialTotal",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default snowball: history is non-increasing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default snowball: totalPaid = initialTotal + totalInterest",
+   "pass": true,
+   "detail": "got=37469639.3769118 expected=37469639.376911804"
+  },
+  {
+   "name": "KR default snowball: rows payments sum = totalPaid",
+   "pass": true,
+   "detail": "got=37469639.3769118 expected=37469639.3769118"
+  },
+  {
+   "name": "KR default snowball: rows interest sum = totalInterest",
+   "pass": true,
+   "detail": "got=3269639.3769118004 expected=3269639.3769118004"
+  },
+  {
+   "name": "KR default snowball: every row principal + interest = payment",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default snowball: every row payment <= monthlyBudget",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default snowball: every row principal <= ending balance + payment (capped)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default snowball: each debt paid off exactly once in rows",
+   "pass": true,
+   "detail": "paid=['d2', 'd1', 'd3', 'd4', 'd5']"
+  },
+  {
+   "name": "KR default snowball: firstPayoffMonth = min payoff",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default avalanche: clears",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default avalanche: history length = months + 1",
+   "pass": true,
+   "detail": "got=39 expected=39"
+  },
+  {
+   "name": "KR default avalanche: rows length = months",
+   "pass": true,
+   "detail": "got=38 expected=38"
+  },
+  {
+   "name": "KR default avalanche: history starts at initialTotal",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default avalanche: history is non-increasing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default avalanche: totalPaid = initialTotal + totalInterest",
+   "pass": true,
+   "detail": "got=37314892.95332913 expected=37314892.95332913"
+  },
+  {
+   "name": "KR default avalanche: rows payments sum = totalPaid",
+   "pass": true,
+   "detail": "got=37314892.95332913 expected=37314892.95332913"
+  },
+  {
+   "name": "KR default avalanche: rows interest sum = totalInterest",
+   "pass": true,
+   "detail": "got=3114892.9533291305 expected=3114892.9533291296"
+  },
+  {
+   "name": "KR default avalanche: every row principal + interest = payment",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default avalanche: every row payment <= monthlyBudget",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default avalanche: every row principal <= ending balance + payment (capped)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default avalanche: each debt paid off exactly once in rows",
+   "pass": true,
+   "detail": "paid=['d1', 'd2', 'd3', 'd5', 'd4']"
+  },
+  {
+   "name": "KR default avalanche: firstPayoffMonth = min payoff",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default minimum: clears",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default minimum: history length = months + 1",
+   "pass": true,
+   "detail": "got=113 expected=113"
+  },
+  {
+   "name": "KR default minimum: rows length = months",
+   "pass": true,
+   "detail": "got=112 expected=112"
+  },
+  {
+   "name": "KR default minimum: history starts at initialTotal",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default minimum: history is non-increasing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default minimum: totalPaid = initialTotal + totalInterest",
+   "pass": true,
+   "detail": "got=39425321.14284514 expected=39425321.14284514"
+  },
+  {
+   "name": "KR default minimum: rows payments sum = totalPaid",
+   "pass": true,
+   "detail": "got=39425321.14284514 expected=39425321.14284514"
+  },
+  {
+   "name": "KR default minimum: rows interest sum = totalInterest",
+   "pass": true,
+   "detail": "got=5225321.14284514 expected=5225321.142845143"
+  },
+  {
+   "name": "KR default minimum: every row principal + interest = payment",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default minimum: every row payment <= monthlyBudget",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default minimum: every row principal <= ending balance + payment (capped)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default minimum: each debt paid off exactly once in rows",
+   "pass": true,
+   "detail": "paid=['d2', 'd3', 'd1', 'd5', 'd4']"
+  },
+  {
+   "name": "KR default minimum: firstPayoffMonth = min payoff",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default: avalanche interest <= snowball interest",
+   "pass": true,
+   "detail": "av=3114892.95 sb=3269639.38"
+  },
+  {
+   "name": "KR default: avalanche months <= snowball months",
+   "pass": true,
+   "detail": "av=38 sb=38"
+  },
+  {
+   "name": "KR default: avalanche interest <= minimum interest",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default: avalanche months <= minimum months",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default: minimum-only never pays more than the sum of minimums (no rollover)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default: minimum-only pays exactly the full minimums while no balance is capped",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "KR default: minimum totalPaid = initialTotal + interest",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default snowball: clears",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default snowball: history length = months + 1",
+   "pass": true,
+   "detail": "got=40 expected=40"
+  },
+  {
+   "name": "USD default snowball: rows length = months",
+   "pass": true,
+   "detail": "got=39 expected=39"
+  },
+  {
+   "name": "USD default snowball: history starts at initialTotal",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default snowball: history is non-increasing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default snowball: totalPaid = initialTotal + totalInterest",
+   "pass": true,
+   "detail": "got=40411.04335481573 expected=40411.04335481573"
+  },
+  {
+   "name": "USD default snowball: rows payments sum = totalPaid",
+   "pass": true,
+   "detail": "got=40411.04335481573 expected=40411.04335481573"
+  },
+  {
+   "name": "USD default snowball: rows interest sum = totalInterest",
+   "pass": true,
+   "detail": "got=6711.0433548157325 expected=6711.043354815732"
+  },
+  {
+   "name": "USD default snowball: every row principal + interest = payment",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default snowball: every row payment <= monthlyBudget",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default snowball: every row principal <= ending balance + payment (capped)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default snowball: each debt paid off exactly once in rows",
+   "pass": true,
+   "detail": "paid=['d2', 'd4', 'd1', 'd3', 'd5']"
+  },
+  {
+   "name": "USD default snowball: firstPayoffMonth = min payoff",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default avalanche: clears",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default avalanche: history length = months + 1",
+   "pass": true,
+   "detail": "got=39 expected=39"
+  },
+  {
+   "name": "USD default avalanche: rows length = months",
+   "pass": true,
+   "detail": "got=38 expected=38"
+  },
+  {
+   "name": "USD default avalanche: history starts at initialTotal",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default avalanche: history is non-increasing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default avalanche: totalPaid = initialTotal + totalInterest",
+   "pass": true,
+   "detail": "got=39969.32742245896 expected=39969.32742245896"
+  },
+  {
+   "name": "USD default avalanche: rows payments sum = totalPaid",
+   "pass": true,
+   "detail": "got=39969.32742245896 expected=39969.32742245896"
+  },
+  {
+   "name": "USD default avalanche: rows interest sum = totalInterest",
+   "pass": true,
+   "detail": "got=6269.327422458966 expected=6269.327422458965"
+  },
+  {
+   "name": "USD default avalanche: every row principal + interest = payment",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default avalanche: every row payment <= monthlyBudget",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default avalanche: every row principal <= ending balance + payment (capped)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default avalanche: each debt paid off exactly once in rows",
+   "pass": true,
+   "detail": "paid=['d2', 'd1', 'd5', 'd3', 'd4']"
+  },
+  {
+   "name": "USD default avalanche: firstPayoffMonth = min payoff",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default minimum: clears",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default minimum: history length = months + 1",
+   "pass": true,
+   "detail": "got=60 expected=60"
+  },
+  {
+   "name": "USD default minimum: rows length = months",
+   "pass": true,
+   "detail": "got=59 expected=59"
+  },
+  {
+   "name": "USD default minimum: history starts at initialTotal",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default minimum: history is non-increasing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default minimum: totalPaid = initialTotal + totalInterest",
+   "pass": true,
+   "detail": "got=43556.400853898514 expected=43556.40085389852"
+  },
+  {
+   "name": "USD default minimum: rows payments sum = totalPaid",
+   "pass": true,
+   "detail": "got=43556.400853898514 expected=43556.400853898514"
+  },
+  {
+   "name": "USD default minimum: rows interest sum = totalInterest",
+   "pass": true,
+   "detail": "got=9856.400853898518 expected=9856.400853898524"
+  },
+  {
+   "name": "USD default minimum: every row principal + interest = payment",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default minimum: every row payment <= monthlyBudget",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default minimum: every row principal <= ending balance + payment (capped)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default minimum: each debt paid off exactly once in rows",
+   "pass": true,
+   "detail": "paid=['d3', 'd4', 'd5', 'd1', 'd2']"
+  },
+  {
+   "name": "USD default minimum: firstPayoffMonth = min payoff",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default: avalanche interest <= snowball interest",
+   "pass": true,
+   "detail": "av=6269.33 sb=6711.04"
+  },
+  {
+   "name": "USD default: avalanche months <= snowball months",
+   "pass": true,
+   "detail": "av=38 sb=39"
+  },
+  {
+   "name": "USD default: avalanche interest <= minimum interest",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default: avalanche months <= minimum months",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default: minimum-only never pays more than the sum of minimums (no rollover)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default: minimum-only pays exactly the full minimums while no balance is capped",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "USD default: minimum totalPaid = initialTotal + interest",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Warn: minimum-only never clears",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Warn: minimum-only capped at 1200 rows",
+   "pass": true,
+   "detail": "got=1200 expected=1200"
+  },
+  {
+   "name": "Warn: minimum-only balance grows (interest > payment)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Warn: first-month interest 20,000",
+   "pass": true,
+   "detail": "got=20000.0 expected=20000.0"
+  },
+  {
+   "name": "Warn: minimum strategy ignores extra payment",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Warn: avalanche + 500,000 clears in 3 months",
+   "pass": true,
+   "detail": "got=3 expected=3"
+  },
+  {
+   "name": "Warn: avalanche + 500,000 total interest 30,102",
+   "pass": true,
+   "detail": "got=30102.0 expected=30102.0"
+  },
+  {
+   "name": "Warn: avalanche + 500,000 total paid 1,030,102",
+   "pass": true,
+   "detail": "got=1030102.0 expected=1030102.0"
+  },
+  {
+   "name": "Warn: snowball + 100,000 eventually clears",
+   "pass": true,
+   "detail": "months=10"
+  },
+  {
+   "name": "Warn: snowball + 100,000 costs more interest than avalanche + 500,000",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Monotonic avalanche +50000: months <= previous",
+   "pass": true,
+   "detail": "46 vs 49"
+  },
+  {
+   "name": "Monotonic avalanche +50000: interest <= previous",
+   "pass": true,
+   "detail": "4135132.67 vs 4826942.05"
+  },
+  {
+   "name": "Monotonic avalanche +100000: months <= previous",
+   "pass": true,
+   "detail": "43 vs 46"
+  },
+  {
+   "name": "Monotonic avalanche +100000: interest <= previous",
+   "pass": true,
+   "detail": "3691783.05 vs 4135132.67"
+  },
+  {
+   "name": "Monotonic avalanche +200000: months <= previous",
+   "pass": true,
+   "detail": "38 vs 43"
+  },
+  {
+   "name": "Monotonic avalanche +200000: interest <= previous",
+   "pass": true,
+   "detail": "3114892.95 vs 3691783.05"
+  },
+  {
+   "name": "Monotonic avalanche +300000: months <= previous",
+   "pass": true,
+   "detail": "34 vs 38"
+  },
+  {
+   "name": "Monotonic avalanche +300000: interest <= previous",
+   "pass": true,
+   "detail": "2728586.00 vs 3114892.95"
+  },
+  {
+   "name": "Monotonic avalanche +500000: months <= previous",
+   "pass": true,
+   "detail": "29 vs 34"
+  },
+  {
+   "name": "Monotonic avalanche +500000: interest <= previous",
+   "pass": true,
+   "detail": "2214941.84 vs 2728586.00"
+  },
+  {
+   "name": "Monotonic avalanche: +500,000 cuts months and interest",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Monotonic snowball +50000: months <= previous",
+   "pass": true,
+   "detail": "46 vs 49"
+  },
+  {
+   "name": "Monotonic snowball +50000: interest <= previous",
+   "pass": true,
+   "detail": "4272743.80 vs 4865008.50"
+  },
+  {
+   "name": "Monotonic snowball +100000: months <= previous",
+   "pass": true,
+   "detail": "43 vs 46"
+  },
+  {
+   "name": "Monotonic snowball +100000: interest <= previous",
+   "pass": true,
+   "detail": "3846256.71 vs 4272743.80"
+  },
+  {
+   "name": "Monotonic snowball +200000: months <= previous",
+   "pass": true,
+   "detail": "38 vs 43"
+  },
+  {
+   "name": "Monotonic snowball +200000: interest <= previous",
+   "pass": true,
+   "detail": "3269639.38 vs 3846256.71"
+  },
+  {
+   "name": "Monotonic snowball +300000: months <= previous",
+   "pass": true,
+   "detail": "34 vs 38"
+  },
+  {
+   "name": "Monotonic snowball +300000: interest <= previous",
+   "pass": true,
+   "detail": "2876873.11 vs 3269639.38"
+  },
+  {
+   "name": "Monotonic snowball +500000: months <= previous",
+   "pass": true,
+   "detail": "29 vs 34"
+  },
+  {
+   "name": "Monotonic snowball +500000: interest <= previous",
+   "pass": true,
+   "detail": "2459701.07 vs 2876873.11"
+  },
+  {
+   "name": "Monotonic snowball: +500,000 cuts months and interest",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Lump: applied amount = 3,000,000",
+   "pass": true,
+   "detail": "got=3000000.0 expected=3000000.0"
+  },
+  {
+   "name": "Lump: interest saved > 0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Lump: months saved >= 0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Lump: totalPaid = initialTotal + totalInterest",
+   "pass": true,
+   "detail": "got=36361162.09902194 expected=36361162.09902194"
+  },
+  {
+   "name": "Lump: lumpApplied + sum(rows payments) = totalPaid",
+   "pass": true,
+   "detail": "got=36361162.09902194 expected=36361162.09902194"
+  },
+  {
+   "name": "Lump: history[0] = initialTotal - lumpApplied",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Lump covering all: months 0",
+   "pass": true,
+   "detail": "got=0 expected=0"
+  },
+  {
+   "name": "Lump covering all: totalInterest 0",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "Lump covering all: lumpApplied = total balance",
+   "pass": true,
+   "detail": "got=34200000.0 expected=34200000"
+  },
+  {
+   "name": "Lump covering all: totalPaid = total balance",
+   "pass": true,
+   "detail": "got=34200000.0 expected=34200000"
+  },
+  {
+   "name": "Lump covering all: rows empty",
+   "pass": true,
+   "detail": "got=0 expected=0"
+  },
+  {
+   "name": "Lump covering all: history [0]",
+   "pass": true,
+   "detail": "got=[0.0] expected=[0.0]"
+  },
+  {
+   "name": "Lump covering all: every payoff month 0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Lump low target: applied 3,000,000",
+   "pass": true,
+   "detail": "got=3000000.0 expected=3000000.0"
+  },
+  {
+   "name": "Lump high vs low differ (different target debt)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Lump high APR-first saves at least as much interest as low-first",
+   "pass": true,
+   "detail": "high=2161162.10 low=2195939.95"
+  },
+  {
+   "name": "Lump to specific debt: applied 400",
+   "pass": true,
+   "detail": "got=400.0 expected=400.0"
+  },
+  {
+   "name": "Lump to specific debt: A reduced to 600, month 1 interest = 600*10%/12 + 2000*20%/12 = 38.333",
+   "pass": true,
+   "detail": "got=38.333333333333336 expected=38.333333333333336"
+  },
+  {
+   "name": "Lump to specific debt: month 1 payment = min 50+50 + extra 100 = 200",
+   "pass": true,
+   "detail": "got=200.0 expected=200.0"
+  },
+  {
+   "name": "Lump 1,200 to A: applied 1,200 (1,000 to A + 200 cascades to B)",
+   "pass": true,
+   "detail": "got=1200.0 expected=1200.0"
+  },
+  {
+   "name": "Lump 1,200 to A: A cleared in month 0 with zero interest",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Lump 1,200 to A: month 1 interest on B balance 1,800 = 30.0",
+   "pass": true,
+   "detail": "got=30.0 expected=30.0"
+  },
+  {
+   "name": "Lump 1,200 to A: month 1 payment = budget 200",
+   "pass": true,
+   "detail": "got=200.0 expected=200.0"
+  },
+  {
+   "name": "Lump 400 to B: month 1 interest = A 8.333 + B(1600) 26.667 = 35.0",
+   "pass": true,
+   "detail": "got=35.0 expected=35.0"
+  },
+  {
+   "name": "Tie APR: avalanche picks the smaller balance first (Y)",
+   "pass": true,
+   "detail": "got='Y' expected='Y'"
+  },
+  {
+   "name": "Tie APR: snowball order matches (Y first)",
+   "pass": true,
+   "detail": "got='Y' expected='Y'"
+  },
+  {
+   "name": "0% APR: 12 months",
+   "pass": true,
+   "detail": "got=12 expected=12"
+  },
+  {
+   "name": "0% APR: zero interest",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "0% APR: totalPaid = balance",
+   "pass": true,
+   "detail": "got=1200.0 expected=1200.0"
+  },
+  {
+   "name": "0% APR with +100: 6 months",
+   "pass": true,
+   "detail": "got=6 expected=6"
+  },
+  {
+   "name": "0% APR with +100: zero interest",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "Extra: increments merged unique sorted",
+   "pass": true,
+   "detail": "got=[0.0, 50000.0, 100000.0, 200000.0, 300000.0, 500000.0] expected=[0.0, 50000.0, 100000.0, 200000.0, 300000.0, 500000.0]"
+  },
+  {
+   "name": "Extra: 6 rows",
+   "pass": true,
+   "detail": "got=6 expected=6"
+  },
+  {
+   "name": "Extra: row +0 equals the strategy with no extra payment",
+   "pass": true,
+   "detail": "got=49 expected=49"
+  },
+  {
+   "name": "Extra: row +0 interestSaved = minimum-only minus avalanche(extra 0)",
+   "pass": true,
+   "detail": "got=398379.09624661785 expected=398379.09624661785"
+  },
+  {
+   "name": "Extra: avalanche with no extra still rolls over freed minimums (faster than minimum-only)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Extra: rows interestSaved non-decreasing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Extra: rows monthsSaved non-decreasing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Extra: lumps interestSaved = before - after",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Extra: current extra merged into increments",
+   "pass": true,
+   "detail": "got=[50000.0, 100000.0, 500000.0] expected=[50000.0, 100000.0, 500000.0]"
+  },
+  {
+   "name": "Extra: baseline never clears -> saved null",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Extra: +100k and +500k clear under snowball",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Live comparison cases generated (27 cases)",
+   "pass": true,
+   "detail": "count=27"
+  }
+ ]
+}
