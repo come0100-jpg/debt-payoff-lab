@@ -330,6 +330,7 @@ select:disabled { opacity: .55; }
 .legend-swatch.l3 { background: var(--series-3); }
 .legend-swatch.l4 { background: var(--series-4); }
 .legend-swatch.dash { background: repeating-linear-gradient(90deg, var(--series-3) 0 4px, transparent 4px 7px); }
+.legend-swatch.l2.dash { background: repeating-linear-gradient(90deg, var(--series-2) 0 4px, transparent 4px 7px); }
 
 /* Tables */
 .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); margin-top: 12px; -webkit-overflow-scrolling: touch; }

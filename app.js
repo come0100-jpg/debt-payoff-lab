@@ -821,7 +821,7 @@
       for (var i2 = 0; i2 < n; i2++) {
         dl += (i2 === 0 ? 'M' : ' L') + px(i2).toFixed(1) + ',' + py(ln.values[i2]).toFixed(1);
       }
-      parts.push('<path class="' + ln.cls + '" d="' + dl + '"></path>');
+      parts.push('<path class="' + ln.cls + (ln.dash ? ' dashed' : '') + '" d="' + dl + '"></path>');
       var dotCls = ln.cls === 'line-1' ? '1' : ln.cls === 'line-2' ? '2' : ln.cls === 'line-4' ? '4' : '3';
       parts.push('<circle class="dot-' + dotCls + '" cx="' + px(n - 1).toFixed(1) + '" cy="' + py(ln.values[n - 1]).toFixed(1) + '" r="3.5"></circle>');
     }
@@ -1103,8 +1103,8 @@
       aria: t('chartTitle'),
       series: [
         { cls: 'line-3', values: mkHist(mn) },
-        { cls: 'line-2', values: mkHist(sb) },
-        { cls: 'line-1', values: mkHist(av) }
+        { cls: 'line-1', values: mkHist(av) },
+        { cls: 'line-2', values: mkHist(sb), dash: true }
       ]
     });
 
@@ -1254,7 +1254,7 @@
       xLabel: function (i) { return String(i); },
       aria: t('exChartTitle'),
       series: [
-        { cls: 'line-2', values: mk(before) },
+        { cls: 'line-2', values: mk(before), dash: true },
         { cls: 'line-1', values: mk(after) }
       ]
     });
