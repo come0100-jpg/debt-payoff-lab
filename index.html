@@ -36,7 +36,7 @@
   <meta name="apple-mobile-web-app-title" content="Debt Payoff Lab">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="style.css?v=20270101b">
+  <link rel="stylesheet" href="style.css?v=20270101c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -261,55 +261,57 @@
           <h2 class="panel-title" data-i18n="exTitle">What does each extra payment do? Extra monthly payment &amp; lump-sum effects</h2>
           <p class="panel-lead" data-i18n="exLead">See how paying a little more every month moves the payoff date and cuts interest, and what a one-time lump sum now does to the same debts. Both use the debts and extra payment from the first tab.</p>
         </div>
-        <div class="panel-grid">
-          <div class="stack">
-            <div class="card">
-              <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="exSensTitle">Monthly extra-payment sensitivity</span></h3>
+
+        <div class="card">
+          <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="exSensTitle">Monthly extra-payment sensitivity</span></h3>
+          <div class="field-row" style="max-width:760px">
+            <label class="field">
+              <span class="field-label" data-i18n="exStrategyLabel">Strategy used for this tab</span>
+              <select id="ex-strategy">
+                <option value="avalanche" data-i18n="optAvalanche">Avalanche</option>
+                <option value="snowball" data-i18n="optSnowball">Snowball</option>
+              </select>
+              <span class="field-hint" data-i18n="exStrategyHint">Both the sensitivity table and the lump-sum simulation allocate money with this strategy.</span>
+            </label>
+          </div>
+          <p class="field-hint" data-i18n="exSensNote" style="margin-bottom:0">Each row adds that amount every month on top of the minimums. Savings and time cut are compared with paying only the minimums (no extra, no rollover).</p>
+          <div class="table-wrap">
+            <table class="data-table compact">
+              <thead>
+                <tr>
+                  <th data-i18n="thExtra">Extra / month</th>
+                  <th data-i18n="thPayoffTime">Payoff time</th>
+                  <th data-i18n="thPayoffDate">Debt-free by</th>
+                  <th data-i18n="thInterest">Total interest</th>
+                  <th data-i18n="thIntSaved">Interest saved</th>
+                  <th data-i18n="thMonthsSaved">Time saved</th>
+                </tr>
+              </thead>
+              <tbody id="ex-sens-body"></tbody>
+            </table>
+          </div>
+          <p class="table-scroll-hint" id="ex-sens-base">—</p>
+        </div>
+
+        <div class="panel-grid" style="margin-top:18px">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">2</span><span data-i18n="exLumpTitle">One-time lump-sum payoff</span></h3>
+            <div class="field-row">
               <label class="field">
-                <span class="field-label" data-i18n="exStrategyLabel">Strategy used for this tab</span>
-                <select id="ex-strategy">
-                  <option value="avalanche" data-i18n="optAvalanche">Avalanche</option>
-                  <option value="snowball" data-i18n="optSnowball">Snowball</option>
-                </select>
-                <span class="field-hint" data-i18n="exStrategyHint">Both the sensitivity table and the lump-sum simulation allocate money with this strategy.</span>
+                <span class="field-label" data-i18n="exLumpAmountLabel">Lump sum available now</span>
+                <span class="field-suffix"><span class="suffix" id="ls-amount-sym">₩</span><input type="number" id="ls-amount" inputmode="numeric" min="0" max="100000000000" step="100000" value="3000000"></span>
+                <span class="field-hint" data-i18n="exLumpAmountHint">Applied once before the first month, on top of your regular monthly plan.</span>
               </label>
-              <p class="field-hint" data-i18n="exSensNote" style="margin-bottom:0">Each row adds that amount every month on top of the minimums. Savings and time cut are compared with paying only the minimums (no extra, no rollover).</p>
-              <div class="table-wrap">
-                <table class="data-table compact">
-                  <thead>
-                    <tr>
-                      <th data-i18n="thExtra">Extra / month</th>
-                      <th data-i18n="thPayoffTime">Payoff time</th>
-                      <th data-i18n="thPayoffDate">Debt-free by</th>
-                      <th data-i18n="thInterest">Total interest</th>
-                      <th data-i18n="thIntSaved">Interest saved</th>
-                      <th data-i18n="thMonthsSaved">Time saved</th>
-                    </tr>
-                  </thead>
-                  <tbody id="ex-sens-body"></tbody>
-                </table>
-              </div>
-              <p class="table-scroll-hint" id="ex-sens-base">—</p>
+              <label class="field">
+                <span class="field-label" data-i18n="exLumpTargetLabel">Apply it to</span>
+                <select id="ls-target">
+                  <option value="high" data-i18n="exLumpTargetHigh">Highest APR first</option>
+                  <option value="low" data-i18n="exLumpTargetLow">Smallest balance first</option>
+                </select>
+                <span class="field-hint" data-i18n="exLumpTargetHint">Pick “Highest APR first” to cut the most interest, or a specific debt to wipe it out.</span>
+              </label>
             </div>
-            <div class="card">
-              <h3 class="card-title"><span class="step-dot">2</span><span data-i18n="exLumpTitle">One-time lump-sum payoff</span></h3>
-              <div class="field-row">
-                <label class="field">
-                  <span class="field-label" data-i18n="exLumpAmountLabel">Lump sum available now</span>
-                  <span class="field-suffix"><span class="suffix" id="ls-amount-sym">₩</span><input type="number" id="ls-amount" inputmode="numeric" min="0" max="100000000000" step="100000" value="3000000"></span>
-                  <span class="field-hint" data-i18n="exLumpAmountHint">Applied once before the first month, on top of your regular monthly plan.</span>
-                </label>
-                <label class="field">
-                  <span class="field-label" data-i18n="exLumpTargetLabel">Apply it to</span>
-                  <select id="ls-target">
-                    <option value="high" data-i18n="exLumpTargetHigh">Highest APR first</option>
-                    <option value="low" data-i18n="exLumpTargetLow">Smallest balance first</option>
-                  </select>
-                  <span class="field-hint" data-i18n="exLumpTargetHint">Pick “Highest APR first” to cut the most interest, or a specific debt to wipe it out.</span>
-                </label>
-              </div>
-              <p class="field-hint" data-i18n="exLumpNote">A lump sum lowers the balance immediately. Your monthly budget (minimums + extra) stays the same, so the extra money keeps working on the remaining debts and the payoff finishes even earlier.</p>
-            </div>
+            <p class="field-hint" data-i18n="exLumpNote">A lump sum lowers the balance immediately. Your monthly budget (minimums + extra) stays the same, so the extra money keeps working on the remaining debts and the payoff finishes even earlier.</p>
           </div>
 
           <div class="card result-card">
@@ -586,6 +588,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20270101b" defer></script>
+  <script src="app.js?v=20270101c" defer></script>
 </body>
 </html>
