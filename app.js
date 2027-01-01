@@ -497,6 +497,14 @@
     if (m === null || m === undefined) { return t('neverClears'); }
     return tpl('monthsTpl', { n: m });
   }
+  function intTxt(r) {
+    if (!r || r.months === null || r.months === undefined) { return '—'; }
+    return fmtMoney(r.totalInterest);
+  }
+  function paidTxt(r) {
+    if (!r || r.months === null || r.months === undefined) { return '—'; }
+    return fmtMoney(r.totalPaid);
+  }
   function payoffDate(months) {
     if (months === null || months === undefined) { return t('neverClears'); }
     var d = new Date();
@@ -1153,8 +1161,8 @@
 
   function fillCell(pfx, r, best, strictWin) {
     setText('cmp-' + pfx + '-months', r.months === null ? t('neverClearsShort') : monthsShort(r.months));
-    setText('cmp-' + pfx + '-interest', fmtMoney(r.totalInterest));
-    setText('cmp-' + pfx + '-paid', fmtMoney(r.totalPaid));
+    setText('cmp-' + pfx + '-interest', intTxt(r));
+    setText('cmp-' + pfx + '-paid', paidTxt(r));
     setText('cmp-' + pfx + '-date', r.months === null ? t('neverClears') : tpl('cmpDateTpl', { date: payoffDate(r.months) }));
     var firstTxt = '—';
     if (r.firstPayoffMonth !== null && r.payoffOrder.length) {
@@ -1193,7 +1201,7 @@
         '<td>' + esc(fmtMoney(r.extra)) + (isCur ? ' <span class="win-badge">' + esc(t('exCurrentTag')) + '</span>' : '') + '</td>' +
         '<td>' + esc(mTxt) + '</td>' +
         '<td>' + esc(dTxt) + '</td>' +
-        '<td>' + esc(fmtMoney(r.totalInterest)) + '</td>' +
+        '<td>' + esc(r.months === null ? '—' : fmtMoney(r.totalInterest)) + '</td>' +
         '<td>' + esc(sInt) + '</td>' +
         '<td>' + esc(sMon) + '</td>' +
         '</tr>');
@@ -1227,8 +1235,8 @@
     var lsRows = [];
     lsRows.push('<tr><td>' + esc(t('exRowPayoff')) + '</td><td>' + esc(mcell(before)) + '</td><td>' + esc(mcell(after)) + '</td></tr>');
     lsRows.push('<tr><td>' + esc(t('exRowDate')) + '</td><td>' + esc(dcell(before)) + '</td><td>' + esc(dcell(after)) + '</td></tr>');
-    lsRows.push('<tr><td>' + esc(t('exRowInterest')) + '</td><td>' + esc(fmtMoney(before.totalInterest)) + '</td><td>' + esc(fmtMoney(after.totalInterest)) + '</td></tr>');
-    lsRows.push('<tr><td>' + esc(t('exRowPaid')) + '</td><td>' + esc(fmtMoney(before.totalPaid)) + '</td><td>' + esc(fmtMoney(after.totalPaid)) + '</td></tr>');
+    lsRows.push('<tr><td>' + esc(t('exRowInterest')) + '</td><td>' + esc(intTxt(before)) + '</td><td>' + esc(intTxt(after)) + '</td></tr>');
+    lsRows.push('<tr><td>' + esc(t('exRowPaid')) + '</td><td>' + esc(paidTxt(before)) + '</td><td>' + esc(paidTxt(after)) + '</td></tr>');
     lsRows.push('<tr><td>' + esc(t('exSavedInterest')) + '</td><td>—</td><td>' + esc(L.interestSaved === null ? '—' : fmtMoney(Math.max(0, L.interestSaved))) + '</td></tr>');
     lsRows.push('<tr><td>' + esc(t('exSavedMonths')) + '</td><td>—</td><td>' + esc(L.monthsSaved === null ? '—' : monthsShort(Math.max(0, L.monthsSaved))) + '</td></tr>');
     setHTML('ls-table-body', lsRows.join(''));
@@ -1332,9 +1340,9 @@
     rows.push(kvRow(t('rpExtra'), fmtMoney(Math.max(0, state.extra))));
     rows.push(kvRow(t('rpBudget'), fmtMoney(tot.min + Math.max(0, state.extra))));
     rows.push(kvRow(t('rpWeightedApr'), pct1(tot.wapr) + '%'));
-    rows.push(kvRow(t('rpSnowball'), monthsOrNever(sb.months) + ' · ' + fmtMoney(sb.totalInterest)));
-    rows.push(kvRow(t('rpAvalanche'), monthsOrNever(av.months) + ' · ' + fmtMoney(av.totalInterest)));
-    rows.push(kvRow(t('rpMinimum'), monthsOrNever(mn.months) + ' · ' + fmtMoney(mn.totalInterest)));
+    rows.push(kvRow(t('rpSnowball'), monthsOrNever(sb.months) + ' · ' + intTxt(sb)));
+    rows.push(kvRow(t('rpAvalanche'), monthsOrNever(av.months) + ' · ' + intTxt(av)));
+    rows.push(kvRow(t('rpMinimum'), monthsOrNever(mn.months) + ' · ' + intTxt(mn)));
     rows.push(kvRow(t('rpBest'), hasDebt ? optName(best.key) : '—'));
     var savedTxt = '—';
     if (hasDebt && mn.months !== null && best.interest !== null) {
@@ -1355,8 +1363,8 @@
         '<td>' + esc(strName(keys[i])) + (isBest ? ' <span class="win-badge">' + esc(t('winBadge')) + '</span>' : '') + '</td>' +
         '<td>' + esc(monthsOrNever(r.months)) + '</td>' +
         '<td>' + esc(r.months === null ? t('neverClears') : payoffDate(r.months)) + '</td>' +
-        '<td>' + esc(fmtMoney(r.totalInterest)) + '</td>' +
-        '<td>' + esc(fmtMoney(r.totalPaid)) + '</td>' +
+        '<td>' + esc(intTxt(r)) + '</td>' +
+        '<td>' + esc(paidTxt(r)) + '</td>' +
         '</tr>');
     }
     setHTML('rp-strategy-body', strRows.join(''));
@@ -1513,7 +1521,7 @@
         '<p class="scenario-kpis">' +
         '<span>' + esc(tpl('scKpiBalanceTpl', { v: fmtMoney(tot.bal) })) + '</span>' +
         '<span>' + esc(tpl('scKpiMinTpl', { v: fmtMoney(tot.min) })) + '</span>' +
-        '<span>' + esc(tpl('scKpiAvalancheTpl', { months: monthsOrNever(av.months), v: fmtMoney(av.totalInterest) })) + '</span>' +
+        '<span>' + esc(tpl('scKpiAvalancheTpl', { months: monthsOrNever(av.months), v: intTxt(av) })) + '</span>' +
         (savedInt !== null ? '<span>' + esc(tpl('scKpiSavedTpl', { v: fmtMoney(savedInt) })) + '</span>' : '') +
         '</p></div>');
       state.cur = prevCur;
@@ -1544,7 +1552,7 @@
       var av = m.cmp.avalanche, mn = m.cmp.minimum;
       var savedInt = (mn.months === null || av.months === null) ? null : Math.max(0, mn.totalInterest - av.totalInterest);
       rows.push('<tr><td>' + esc(sc.name) + '</td><td>' + esc(fmtMoney(tot.bal)) + '</td><td>' + esc(fmtMoney(m.extra)) +
-        '</td><td>' + esc(monthsOrNever(av.months)) + '</td><td>' + esc(fmtMoney(av.totalInterest)) + '</td><td>' + esc(savedInt === null ? '—' : fmtMoney(savedInt)) + '</td></tr>');
+        '</td><td>' + esc(monthsOrNever(av.months)) + '</td><td>' + esc(intTxt(av)) + '</td><td>' + esc(savedInt === null ? '—' : fmtMoney(savedInt)) + '</td></tr>');
       state.cur = prevCur;
     }
     body.innerHTML = rows.join('');
@@ -1584,7 +1592,7 @@
       var row = r.rows[i];
       out.push([row.month, monthCode(row.month), r2(row.payment), r2(row.principal), r2(row.interest), r2(row.balance), csvCell(row.paidOff.join('; '))].join(','));
     }
-    return out.join('\n');
+    return out.join('\n') + '\n';
   }
   function downloadCsv() {
     var csv = buildCsv();
@@ -1611,9 +1619,9 @@
     lines.push(t('stTitle') + ' · ' + state.cur + ' · ' + todayLabel());
     lines.push('');
     lines.push(tpl('stDebtsTpl', { n: state.debts.filter(function (d) { return fin(d.balance, 0) > 0; }).length, bal: fmtMoney(tot.bal), min: fmtMoney(tot.min), extra: fmtMoney(Math.max(0, state.extra)) }));
-    lines.push(tpl('stSnowballTpl', { months: monthsOrNever(sb.months), int: fmtMoney(sb.totalInterest), paid: fmtMoney(sb.totalPaid) }));
-    lines.push(tpl('stAvalancheTpl', { months: monthsOrNever(av.months), int: fmtMoney(av.totalInterest), paid: fmtMoney(av.totalPaid) }));
-    lines.push(tpl('stMinimumTpl', { months: monthsOrNever(mn.months), int: fmtMoney(mn.totalInterest), paid: fmtMoney(mn.totalPaid) }));
+    lines.push(tpl('stSnowballTpl', { months: monthsOrNever(sb.months), int: intTxt(sb), paid: paidTxt(sb) }));
+    lines.push(tpl('stAvalancheTpl', { months: monthsOrNever(av.months), int: intTxt(av), paid: paidTxt(av) }));
+    lines.push(tpl('stMinimumTpl', { months: monthsOrNever(mn.months), int: intTxt(mn), paid: paidTxt(mn) }));
     if (tot.bal > 0 && mn.months !== null && best.interest !== null) {
       lines.push(tpl('stSavedTpl', { int: fmtMoney(Math.max(0, mn.totalInterest - best.interest)), months: monthsShort(Math.max(0, mn.months - best.months)) }));
     }
