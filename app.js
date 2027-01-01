@@ -330,7 +330,29 @@
     footerTagline: ['Pay off the debt, keep the interest.', '이자를 덜 내고, 빚에서 빨리 벗어나세요.'],
     legalPrivacy: ['Privacy Policy', '개인정보처리방침'],
     legalTerms: ['Terms of Use', '이용약관'],
-    legalContact: ['Contact', '문의하기']
+    legalContact: ['Contact', '문의하기'],
+
+    /* ---- Affiliate gear ---- */
+    gearNo: ['GEAR', '추천 용품'],
+    gearTitle: ['Budgeting & desk picks for paying down debt', '빚 갚기를 돕는 가계부·데스크 용품'],
+    gearSub: ['Optional picks from AliExpress that pair with this calculator — a cash-envelope budget binder, a 12-month budget planner, a large-display desk calculator, and accordion folders to keep bills and receipts in one place.', '이 계산기와 함께 쓰기 좋은 알리익스프레스 추천 용품입니다 — 현금 봉투 가계부 바인더, 12개월 예산 플래너, 큰 화면 계산기, 청구서·영수증을 모아 두는 아코디언 파일입니다.'],
+    gear1Cat: ['Budget binder', '가계부 바인더'],
+    gear1Name: ['A7 Leather Budget Binder — 6-Ring Cash Envelope Wallet with Zipper', 'A7 가죽 가계부 바인더 — 6공 현금 봉투 지갑(지퍼형)'],
+    gear1Desc: ['Set up cash envelopes for each bill and debt payment so the extra payment is set aside the day income arrives.', '청구서와 상환금마다 현금 봉투를 나눠, 수입이 들어오는 날 추가 상환액을 먼저 떼어 둘 수 있습니다.'],
+    gear2Cat: ['Budget planner', '예산 플래너'],
+    gear2Name: ['Hardcover Budget Planner Notebook — 12-Month Calendar with Expense, Income & Bill Tracking', '하드커버 예산 플래너 노트 — 12개월 달력·지출·수입·청구서 기록'],
+    gear2Desc: ['Write down monthly balances, minimums and extra payments next to the calculator so the payoff plan stays visible.', '매달 잔액·최소 납입액·추가 상환액을 계산기 옆에 적어 두어 상환 계획을 눈에 보이게 유지하세요.'],
+    gear3Cat: ['Desk calculator', '데스크 계산기'],
+    gear3Name: ['12-Digit Large LCD Display Calculator — Solar & Battery Dual Power', '12자리 큰 LCD 화면 계산기 — 태양광·배터리 겸용'],
+    gear3Desc: ['A big-display office calculator for checking balances, minimums and extra payments at the desk.', '책상에서 잔액·최소 납입액·추가 상환액을 확인하기 좋은 큰 화면 사무용 계산기입니다.'],
+    gear4Cat: ['Bill organizer', '청구서 정리'],
+    gear4Name: ['13/25-Pocket Accordion File Folder — Receipt, Bill & Document Holder', '13/25칸 아코디언 파일 폴더 — 영수증·청구서·문서 보관'],
+    gear4Desc: ['Keep statements, bills and receipts by month so due dates and minimum payments do not slip.', '명세서·청구서·영수증을 달별로 꽂아 두어 결제일과 최소 납입액을 놓치지 않게 합니다.'],
+    gear5Cat: ['Document organizer', '문서 정리함'],
+    gear5Name: ['A4 13/25/37-Pocket Accordion File Organizer with Cover — Handheld Document Folder', 'A4 13/25/37칸 아코디언 파일 정리함(커버형) — 휴대용 문서 폴더'],
+    gear5Desc: ['A larger A4 organizer for loan contracts, tax papers and payoff statements — one pocket per lender.', '대출 계약서·세금 서류·상환 명세서를 넣어 두는 넉넉한 A4 정리함입니다. 금융사마다 한 칸씩 쓰세요.'],
+    gearCta: ['View on AliExpress ↗', '알리익스프레스에서 보기 ↗'],
+    disclosure: ['Disclosure: As an AliExpress Affiliate, we earn from qualifying purchases at no extra cost to you. 고지: 이 사이트는 알리익스프레스 제휴 프로그램에 참여하고 있으며, 자격 있는 구매가 발생하면 추가 비용 없이 수수료를 받습니다.', '고지: 이 사이트는 알리익스프레스 제휴 프로그램에 참여하고 있으며, 자격 있는 구매가 발생하면 추가 비용 없이 수수료를 받습니다. As an AliExpress Affiliate, we earn from qualifying purchases at no extra cost to you.']
   };
 
   var I18N = { en: {}, ko: {} };
