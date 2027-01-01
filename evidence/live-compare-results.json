@@ -1,0 +1,16 @@
+{
+ "source": "https://come0100-jpg.github.io/debt-payoff-lab/_verify.html (temporary page, removed after capture)",
+ "date": "2027-01-01",
+ "engine": "app.js window.DPL (deployed GitHub Pages build, service worker controlling)",
+ "total": 321,
+ "pass": 321,
+ "fail": 0,
+ "byKind": {
+  "sim": { "total": 284, "pass": 284, "cases": 24 },
+  "extra": { "total": 37, "pass": 37, "cases": 3 }
+ },
+ "fails": [],
+ "errors": [],
+ "sw": true,
+ "cases": 27
+}
